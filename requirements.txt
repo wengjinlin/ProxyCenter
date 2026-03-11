@@ -1,0 +1,23 @@
+# 订阅管理模块依赖
+
+# 数据库
+PyMySQL>=1.1.0
+DBUtils>=3.1.0
+
+# HTTP 客户端
+requests>=2.31.0
+
+# YAML 解析
+PyYAML>=6.0.0
+
+# 定时任务
+APScheduler>=3.10.0
+
+# 测试
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
+# 类型检查（可选）
+mypy>=1.5.0
+types-PyYAML>=6.0.0
+types-requests>=2.31.0

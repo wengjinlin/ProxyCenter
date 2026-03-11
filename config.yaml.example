@@ -1,0 +1,53 @@
+# 订阅管理模块配置文件示例
+# 复制此文件为 config.yaml 并修改配置
+
+subscription_manager:
+  # 数据库配置
+  database:
+    host: "${DB_HOST:192.168.124.68}"
+    port: ${DB_PORT:3306}
+    user: "${DB_USER:proxy_center}"
+    password: "${DB_PASSWORD:proxy_center}"
+    database: "${DB_NAME:proxy_center}"
+    charset: "utf8mb4"
+    collation: "utf8mb4_unicode_ci"
+    max_connections: 100
+    min_cached: 10
+    max_shared: 10
+    connection_timeout: 30
+    ping: 1  # 检查连接是否可用
+
+  # 更新器配置
+  updater:
+    scan_interval: 60          # 扫描间隔(秒)
+    batch_size: 10             # 每批处理订阅数
+    max_concurrent: 1          # 最大并发更新数
+    default_interval: 3600     # 默认更新间隔(秒)
+    min_interval: 300          # 最小更新间隔(秒)
+    fetch_timeout: 30          # 获取超时(秒)
+    max_response_size: 10485760  # 最大响应大小(10MB)
+
+  # 解析器配置
+  parser:
+    max_nodes: 1000            # 最大节点数限制
+    strict_mode: false         # 严格模式(丢弃所有不完整节点)
+    deduplication: true        # 启用去重
+    dedup_strategy: "server_port"  # 去重策略
+
+  # 重试配置
+  retry:
+    max_attempts: 3            # 最大重试次数
+    initial_interval: 60       # 初始重试间隔(秒)
+    multiplier: 2              # 间隔乘数
+    max_interval: 3600         # 最大重试间隔(秒)
+    jitter: 0.1                # 随机抖动因子
+
+  # 日志配置
+  logging:
+    level: "INFO"              # DEBUG/INFO/WARN/ERROR
+    format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    # file:
+    #   path: "/var/log/subscription_manager.log"
+    #   max_size: 100        # MB
+    #   max_backups: 10
+    #   compress: true
