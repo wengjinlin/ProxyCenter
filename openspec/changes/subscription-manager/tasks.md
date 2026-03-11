@@ -123,7 +123,7 @@
 
 ## 13. 文档与部署
 
-- [ ] 13.1 编写 README.md（模块说明、安装、使用）
-- [ ] 13.2 编写 API 文档
-- [ ] 13.3 创建 Dockerfile（可选）
-- [ ] 13.4 创建 docker-compose.yml（可选）
+- [x] 13.1 编写 README.md（模块说明、安装、使用）
+- [x] 13.2 编写 API 文档
+- [x] 13.3 创建 Dockerfile（可选）
+- [x] 13.4 创建 docker-compose.yml（可选）
